@@ -1,0 +1,679 @@
+﻿@using BELibrary.Entity
+@{
+    var doctors = (List<Doctor>)ViewBag.Doctors ?? new List<Doctor>();
+    var latestPosts = (List<Article>)ViewBag.LatestPosts ?? new List<Article>();
+
+}
+
+<section class="section section-search">
+    <div class="container-fluid">
+        <div class="banner-wrapper">
+            <div class="banner-header text-center">
+                <h1>Đặt lịch khám</h1>
+                <p> Tìm kiếm bác sĩ tốt nhất, bệnh viện gần nhất với bạn</p>
+            </div>
+            <div class="search-box">
+                <form action="/doctor/search" method="post">
+                    <div class="form-group search-info">
+                        <input type="text" class="form-control" placeholder="Tìm kiếm bác sĩ, bệnh viện" name="query">
+                        <!-- <span class="form-text">Ex : Dental or Sugar Check up etc</span> -->
+                    </div>
+                    <button type="submit" class="btn btn-primary search-btn mt-0"><i class="fas fa-search"></i> <span>Search</span></button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section home-tile-section">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-9 m-auto">
+                <div class="section-header text-center">
+                    <h2>Tìm dịch vụ của chúng tôi</h2>
+                </div>
+                <div class="row">
+                    <div class="col-lg-4 mb-3">
+                        <div class="card text-center doctor-book-card">
+                            <img src="~/Content/theme/img/doctors/doctor-07.jpg" alt="" class="img-fluid">
+                            <div class="doctor-book-card-content tile-card-content-1">
+                                <div>
+                                    <h3 class="card-title mb-0">Đặt lịch khám</h3>
+                                    <a href="/doctor" class="btn book-btn1 px-3 py-2 mt-3" tabindex="0">Đặt lịch</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mb-3">
+                        <div class="card text-center doctor-book-card">
+                            <img src="~/Content/theme/img/img-pharmacy1.jpg" alt="" class="img-fluid">
+                            <div class="doctor-book-card-content tile-card-content-1">
+                                <div>
+                                    <h3 class="card-title mb-0">Tìm kiếm thuốc</h3>
+                                    <a href="/pharmacy" class="btn book-btn1 px-3 py-2 mt-3" tabindex="0">Tìm kiếm</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mb-3">
+                        <div class="card text-center doctor-book-card">
+                            <img src="~/Content/theme/img/lab-image.jpg" alt="" class="img-fluid">
+                            <div class="doctor-book-card-content tile-card-content-1">
+                                <div>
+                                    <h3 class="card-title mb-0">Xét nghiệm</h3>
+                                    <a href="javascript:void(0);" class="btn book-btn1 px-3 py-2 mt-3" tabindex="0">Đặt lịch</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-specialities">
+    <div class="container-fluid">
+        <div class="section-header text-center">
+            <h2>Dịch vụ khám</h2>
+            <p class="sub-title">Bệnh viện đa khoa với các dịch vụ khám đa dạng</p>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-md-9">
+
+                <div class="specialities-slider slider">
+
+                    <div class="speicality-item text-center">
+                        <div class="speicality-img">
+                            <img src="~/Content/theme/img/specialities/specialities-01.png" class="img-fluid" alt="Speciality">
+                            <span><i class="fa fa-circle" aria-hidden="true"></i></span>
+                        </div>
+                        <p>Urology</p>
+                    </div>
+
+                    <div class="speicality-item text-center">
+                        <div class="speicality-img">
+                            <img src="~/Content/theme/img/specialities/specialities-02.png" class="img-fluid" alt="Speciality">
+                            <span><i class="fa fa-circle" aria-hidden="true"></i></span>
+                        </div>
+                        <p>Neurology</p>
+                    </div>
+
+                    <div class="speicality-item text-center">
+                        <div class="speicality-img">
+                            <img src="~/Content/theme/img/specialities/specialities-03.png" class="img-fluid" alt="Speciality">
+                            <span><i class="fa fa-circle" aria-hidden="true"></i></span>
+                        </div>
+                        <p>Orthopedic</p>
+                    </div>
+
+                    <div class="speicality-item text-center">
+                        <div class="speicality-img">
+                            <img src="~/Content/theme/img/specialities/specialities-04.png" class="img-fluid" alt="Speciality">
+                            <span><i class="fa fa-circle" aria-hidden="true"></i></span>
+                        </div>
+                        <p>Cardiologist</p>
+                    </div>
+
+                    <div class="speicality-item text-center">
+                        <div class="speicality-img">
+                            <img src="~/Content/theme/img/specialities/specialities-05.png" class="img-fluid" alt="Speciality">
+                            <span><i class="fa fa-circle" aria-hidden="true"></i></span>
+                        </div>
+                        <p>Dentist</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- <section class="section section-doctor">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="section-header ">
+                    <h2>Đặt lịch với bác sĩ ngay</h2>
+                    <p> Chuyên nghiệp - Tận tâm </p>
+                </div>
+                <div class="about-content">
+                    <p>
+                        Chuyên gia hàng đầu quy tụ đội ngũ chuyên gia, bác sĩ, dược sĩ và điều dưỡng có trình độ chuyên môn cao, tay nghề giỏi, tận tâm và chuyên nghiệp. Luôn đặt người bệnh làm trung tâm, Vinmec cam kết đem đến dịch vụ chăm sóc sức khỏe tốt cho khách hàng.
+                    </p>
+                    <p>
+                        Chất lượng quốc tế
+                        Hệ thống Y tế  được quản lý và vận hành dưới sự giám sát của những nhà quản lý y tế giàu kinh nghiệm, cùng với sự hỗ trợ của phương tiện kỹ thuật hiện đại, nhằm đảm bảo cung cấp dịch vụ chăm sóc sức khỏe toàn diện và hiệu quả.
+                    </p>
+                    <p>
+                        Công nghệ tiên tiến cung cấp cơ sở vật chất hạng nhất và dịch vụ 5 sao bằng cách sử dụng các công nghệ tiên tiến được quản lý bởi các bác sĩ lâm sàng lành nghề để đảm bảo dịch vụ chăm sóc sức khỏe toàn diện và hiệu quả cao
+                    </p>
+                    <p>
+                        Nghiên cứu & Đổi mới liên tục thúc đẩy y học hàn lâm dựa trên nghiên cứu có phương pháp và sự phát triển y tế được chia sẻ từ quan hệ đối tác toàn cầu với các hệ thống chăm sóc sức khỏe hàng đầu thế giới nhằm cung cấp các phương pháp điều trị mang tính cách mạng và sáng tạo cho tiêu chuẩn chăm sóc bệnh nhân tốt nhất.
+                    </p>
+                    <a href="javascript:;">Tìm hiểu thêm</a>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="doctor-slider slider">
+                    <div class="doctor-slider">
+
+                        @foreach (var doctor in doctors)
+                        {
+                            <div class="profile-widget" style="min-height: 600px;">
+                                <div class="doc-img">
+                                    <a href="/doctor/detail?id=@doctor.Id">
+                                        <img class="img-fluid" alt="User Image" src="@doctor.Avatar">
+                                    </a>
+                                    <a href="javascript:void(0)" class="fav-btn">
+                                        <i class="far fa-bookmark"></i>
+                                    </a>
+                                </div>
+                                <div class="pro-content" style="min-height: 285px;">
+                                    <h3 class="title">
+                                        <a href="/doctor/detail?id=@doctor.Id">@doctor.Name</a>
+                                        <i class="fas fa-check-circle verified"></i>
+                                    </h3>
+                                    <p class="speciality">@doctor.Descriptions</p>
+                                    <div class="rating">
+                                        <i class="fas fa-star filled"></i>
+                                        <i class="fas fa-star filled"></i>
+                                        <i class="fas fa-star filled"></i>
+                                        <i class="fas fa-star filled"></i>
+                                        <i class="fas fa-star filled"></i>
+                                        <span class="d-inline-block average-rating">(17)</span>
+                                    </div>
+                                    <ul class="available-info">
+                                        <li>
+                                            <i class="fas fa-map-marker-alt"></i> @doctor.Address
+                                        </li>
+                                        <li>
+                                            <i class="fa fa-dashboard"></i> @doctor.Faculty.Name
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="control">
+                                    <div class="row row-sm">
+                                        <div class="col-6">
+                                            <a href="/doctor/detail?id=@doctor.Id" class="btn view-btn">Xem thông tin</a>
+                                        </div>
+                                        <div class="col-6">
+                                            <a href="javascript:void(0)" onclick="bookNow('@doctor.Id')" class="btn book-btn">Đặt lịch</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+</section> -->
+<!--Phần danh sách bác sĩ -->
+<section class="section section-doctor">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="section-header ">
+                    <h2>Đặt lịch với bác sĩ</h2>
+                    <p>Chăm sóc bằng Tài năng, Y đức và Sự thấu cảm </p>
+                </div>
+                <div class="about-content">
+                    <p> hệ thống y tế không vì lợi nhuận được đầu tư phát triển, với tầm nhìn trở thành một hệ thống y tế hàn lâm vươn tầm quốc tế thông qua những nghiên cứu đột phá, nhằm mang lại chất lượng điều trị xuất sắc và dịch vụ chăm sóc hoàn hảo.</p>
+                    <p>
+                        mô hình y học hàn lâm, phục vụ con người ở cả Việt Nam và trên toàn cầu, thông qua nghiên cứu đổi mới sáng tạo và những đột phá y học, nhằm mang lại chất lượng lâm sàng xuất sắc và giải pháp chăm sóc sức khỏe dựa trên giá trị.
+                    </p>
+                    <a href="javascript:;">Đọc thêm</a>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="doctor-slider slider">
+
+                    <div class="profile-widget" style="min-height: 600px;">
+                        <div class="doc-img">
+                            <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f0">
+                                <img class="img-fluid" alt="User Image" src="/FileUploads/images/avatas/Doctor/book-doc-03.jpg">
+                            </a>
+                            <a href="javascript:void(0)" class="fav-btn">
+                                <i class="far fa-bookmark"></i>
+                            </a>
+                        </div>
+                        <div class="pro-content" style="min-height: 285px;">
+                            <h3 class="title">
+                                <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f0">Nguyễn Xu&#226;n Trường</a>
+                                <i class="fas fa-check-circle verified"></i>
+                            </h3>
+                            <p class="speciality">L&#224; b&#225;c sĩ tuyến đầu</p>
+                            <div class="rating">
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <span class="d-inline-block average-rating">(17)</span>
+                            </div>
+                            <ul class="available-info">
+                                <li>
+                                    <i class="fas fa-map-marker-alt"></i> 227 Thi&#234;n Đức
+                                </li>
+                                <li>
+                                    <i class="fa fa-dashboard"></i> Khoa Bệnh Nhiệt đới
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="control">
+                            <div class="row row-sm">
+                                <div class="col-6">
+                                    <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f0" class="btn view-btn">Xem thêm</a>
+                                </div>
+                                <div class="col-6">
+                                    <a href="javascript:void(0)" onclick="bookNow('4d1a222e-e1a4-43df-8fdc-035ba96b33f0')" class="btn book-btn">Đặt lịch</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-widget" style="min-height: 600px;">
+                        <div class="doc-img">
+                            <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f1">
+                                <img class="img-fluid" alt="User Image" src="/FileUploads/images/avatas/Doctor/book-doc-04.jpg">
+                            </a>
+                            <a href="javascript:void(0)" class="fav-btn">
+                                <i class="far fa-bookmark"></i>
+                            </a>
+                        </div>
+                        <div class="pro-content" style="min-height: 285px;">
+                            <h3 class="title">
+                                <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f1">Qu&#225;ch Thị Huệ</a>
+                                <i class="fas fa-check-circle verified"></i>
+                            </h3>
+                            <p class="speciality">L&#224; b&#225;c sĩ tuyến đầu</p>
+                            <div class="rating">
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <span class="d-inline-block average-rating">(17)</span>
+                            </div>
+                            <ul class="available-info">
+                                <li>
+                                    <i class="fas fa-map-marker-alt"></i> 20 Ho&#224;ng Quốc Việt
+                                </li>
+                                <li>
+                                    <i class="fa fa-dashboard"></i> Khoa Ngoại Chấn thương chỉnh h&#236;nh
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="control">
+                            <div class="row row-sm">
+                                <div class="col-6">
+                                    <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f1" class="btn view-btn">View Profile</a>
+                                </div>
+                                <div class="col-6">
+                                    <a href="javascript:void(0)" onclick="bookNow('4d1a222e-e1a4-43df-8fdc-035ba96b33f1')" class="btn book-btn">Book Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-widget" style="min-height: 600px;">
+                        <div class="doc-img">
+                            <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f2">
+                                <img class="img-fluid" alt="User Image" src="/FileUploads/images/avatas/Doctor/book-doc-01.jpg">
+                            </a>
+                            <a href="javascript:void(0)" class="fav-btn">
+                                <i class="far fa-bookmark"></i>
+                            </a>
+                        </div>
+                        <div class="pro-content" style="min-height: 285px;">
+                            <h3 class="title">
+                                <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f2">Nguyễn Thị B&#237;ch Hằng</a>
+                                <i class="fas fa-check-circle verified"></i>
+                            </h3>
+                            <p class="speciality">L&#224; b&#225;c sĩ tuyến đầu</p>
+                            <div class="rating">
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <span class="d-inline-block average-rating">(17)</span>
+                            </div>
+                            <ul class="available-info">
+                                <li>
+                                    <i class="fas fa-map-marker-alt"></i> 496 Nguyễn Tr&#227;i
+                                </li>
+                                <li>
+                                    <i class="fa fa-dashboard"></i> Khoa Kh&#225;m v&#224; Điều trị theo y&#234;u cầu
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="control">
+                            <div class="row row-sm">
+                                <div class="col-6">
+                                    <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f2" class="btn view-btn">View Profile</a>
+                                </div>
+                                <div class="col-6">
+                                    <a href="javascript:void(0)" onclick="bookNow('4d1a222e-e1a4-43df-8fdc-035ba96b33f2')" class="btn book-btn">Book Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-widget" style="min-height: 600px;">
+                        <div class="doc-img">
+                            <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f3">
+                                <img class="img-fluid" alt="User Image" src="/FileUploads/images/avatas/Doctor/book-doc-04.jpg">
+                            </a>
+                            <a href="javascript:void(0)" class="fav-btn">
+                                <i class="far fa-bookmark"></i>
+                            </a>
+                        </div>
+                        <div class="pro-content" style="min-height: 285px;">
+                            <h3 class="title">
+                                <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f3">Trần Thị Hoa</a>
+                                <i class="fas fa-check-circle verified"></i>
+                            </h3>
+                            <p class="speciality">L&#224; b&#225;c sĩ tuyến đầu</p>
+                            <div class="rating">
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <span class="d-inline-block average-rating">(17)</span>
+                            </div>
+                            <ul class="available-info">
+                                <li>
+                                    <i class="fas fa-map-marker-alt"></i> 287 Thi&#234;n Đức
+                                </li>
+                                <li>
+                                    <i class="fa fa-dashboard"></i> Khoa Ngoại Chấn thương chỉnh h&#236;nh
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="control">
+                            <div class="row row-sm">
+                                <div class="col-6">
+                                    <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f3" class="btn view-btn">View Profile</a>
+                                </div>
+                                <div class="col-6">
+                                    <a href="javascript:void(0)" onclick="bookNow('4d1a222e-e1a4-43df-8fdc-035ba96b33f3')" class="btn book-btn">Book Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-widget" style="min-height: 600px;">
+                        <div class="doc-img">
+                            <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f4">
+                                <img class="img-fluid" alt="User Image" src="/FileUploads/images/avatas/Doctor/book-doc-04.jpg">
+                            </a>
+                            <a href="javascript:void(0)" class="fav-btn">
+                                <i class="far fa-bookmark"></i>
+                            </a>
+                        </div>
+                        <div class="pro-content" style="min-height: 285px;">
+                            <h3 class="title">
+                                <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f4">Nguyễn Thị &#193;nh</a>
+                                <i class="fas fa-check-circle verified"></i>
+                            </h3>
+                            <p class="speciality">L&#224; b&#225;c sĩ tuyến đầu</p>
+                            <div class="rating">
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <span class="d-inline-block average-rating">(17)</span>
+                            </div>
+                            <ul class="available-info">
+                                <li>
+                                    <i class="fas fa-map-marker-alt"></i> 353 Nguyễn Văn Cừ
+                                </li>
+                                <li>
+                                    <i class="fa fa-dashboard"></i> Khoa Ngoại Chấn thương chỉnh h&#236;nh
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="control">
+                            <div class="row row-sm">
+                                <div class="col-6">
+                                    <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f4" class="btn view-btn">View Profile</a>
+                                </div>
+                                <div class="col-6">
+                                    <a href="javascript:void(0)" onclick="bookNow('4d1a222e-e1a4-43df-8fdc-035ba96b33f4')" class="btn book-btn">Book Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-widget" style="min-height: 600px;">
+                        <div class="doc-img">
+                            <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f5">
+                                <img class="img-fluid" alt="User Image" src="/FileUploads/images/avatas/Doctor/book-doc-01.jpg">
+                            </a>
+                            <a href="javascript:void(0)" class="fav-btn">
+                                <i class="far fa-bookmark"></i>
+                            </a>
+                        </div>
+                        <div class="pro-content" style="min-height: 285px;">
+                            <h3 class="title">
+                                <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f5">Nguyễn Thị Thu Phương</a>
+                                <i class="fas fa-check-circle verified"></i>
+                            </h3>
+                            <p class="speciality">L&#224; b&#225;c sĩ tuyến đầu</p>
+                            <div class="rating">
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <span class="d-inline-block average-rating">(17)</span>
+                            </div>
+                            <ul class="available-info">
+                                <li>
+                                    <i class="fas fa-map-marker-alt"></i> Đường 286
+                                </li>
+                                <li>
+                                    <i class="fa fa-dashboard"></i> Khoa Ngoại Chấn thương chỉnh h&#236;nh
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="control">
+                            <div class="row row-sm">
+                                <div class="col-6">
+                                    <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f5" class="btn view-btn">View Profile</a>
+                                </div>
+                                <div class="col-6">
+                                    <a href="javascript:void(0)" onclick="bookNow('4d1a222e-e1a4-43df-8fdc-035ba96b33f5')" class="btn book-btn">Book Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-widget" style="min-height: 600px;">
+                        <div class="doc-img">
+                            <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f6">
+                                <img class="img-fluid" alt="User Image" src="/FileUploads/images/avatas/Doctor/book-doc-01.jpg">
+                            </a>
+                            <a href="javascript:void(0)" class="fav-btn">
+                                <i class="far fa-bookmark"></i>
+                            </a>
+                        </div>
+                        <div class="pro-content" style="min-height: 285px;">
+                            <h3 class="title">
+                                <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f6">Đỗ Thị Anh Thư</a>
+                                <i class="fas fa-check-circle verified"></i>
+                            </h3>
+                            <p class="speciality">L&#224; b&#225;c sĩ tuyến đầu</p>
+                            <div class="rating">
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <span class="d-inline-block average-rating">(17)</span>
+                            </div>
+                            <ul class="available-info">
+                                <li>
+                                    <i class="fas fa-map-marker-alt"></i> 115 Nguyễn Gia Thiều
+                                </li>
+                                <li>
+                                    <i class="fa fa-dashboard"></i> Khoa Ngoại Chấn thương chỉnh h&#236;nh
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="control">
+                            <div class="row row-sm">
+                                <div class="col-6">
+                                    <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f6" class="btn view-btn">View Profile</a>
+                                </div>
+                                <div class="col-6">
+                                    <a href="javascript:void(0)" onclick="bookNow('4d1a222e-e1a4-43df-8fdc-035ba96b33f6')" class="btn book-btn">Book Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-widget" style="min-height: 600px;">
+                        <div class="doc-img">
+                            <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f7">
+                                <img class="img-fluid" alt="User Image" src="/FileUploads/images/avatas/Doctor/book-doc-01.jpg">
+                            </a>
+                            <a href="javascript:void(0)" class="fav-btn">
+                                <i class="far fa-bookmark"></i>
+                            </a>
+                        </div>
+                        <div class="pro-content" style="min-height: 285px;">
+                            <h3 class="title">
+                                <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f7">Nguyễn Xu&#226;n Tiến</a>
+                                <i class="fas fa-check-circle verified"></i>
+                            </h3>
+                            <p class="speciality">L&#224; b&#225;c sĩ tuyến đầu</p>
+                            <div class="rating">
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <i class="fas fa-star filled"></i>
+                                <span class="d-inline-block average-rating">(17)</span>
+                            </div>
+                            <ul class="available-info">
+                                <li>
+                                    <i class="fas fa-map-marker-alt"></i> 512 Nguyễn Tr&#227;i
+                                </li>
+                                <li>
+                                    <i class="fa fa-dashboard"></i> Khoa Y học cổ truyền - Phục hồi chức năng
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="control">
+                            <div class="row row-sm">
+                                <div class="col-6">
+                                    <a href="/doctor/detail?id=4d1a222e-e1a4-43df-8fdc-035ba96b33f7" class="btn view-btn">View Profile</a>
+                                </div>
+                                <div class="col-6">
+                                    <a href="javascript:void(0)" onclick="bookNow('4d1a222e-e1a4-43df-8fdc-035ba96b33f7')" class="btn book-btn">Book Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- <section class="section section-features">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-5 features-img">
+                <img src="~/Content/theme/img/features/feature.png" class="img-fluid" alt="Feature">
+            </div>
+            <div class="col-md-7">
+                <div class="section-header">
+                    <h2 class="mt-2">Luôn tận tâm đồng hành với các phòng chức năng</h2>
+                    <p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. </p>
+                </div>
+                <div class="features-slider slider">
+
+                    <div class="feature-item text-center">
+                        <img src="~/Content/theme/img/features/feature-01.jpg" class="img-fluid" alt="Feature">
+                        <p>Patient Ward</p>
+                    </div>
+
+                    <div class="feature-item text-center">
+                        <img src="~/Content/theme/img/features/feature-02.jpg" class="img-fluid" alt="Feature">
+                        <p>Test Room</p>
+                    </div>
+
+                    <div class="feature-item text-center">
+                        <img src="~/Content/theme/img/features/feature-03.jpg" class="img-fluid" alt="Feature">
+                        <p>ICU</p>
+                    </div>
+
+                    <div class="feature-item text-center">
+                        <img src="~/Content/theme/img/features/feature-04.jpg" class="img-fluid" alt="Feature">
+                        <p>Laboratory</p>
+                    </div>
+
+                    <div class="feature-item text-center">
+                        <img src="~/Content/theme/img/features/feature-05.jpg" class="img-fluid" alt="Feature">
+                        <p>Operation</p>
+                    </div>
+
+                    <div class="feature-item text-center">
+                        <img src="~/Content/theme/img/features/feature-06.jpg" class="img-fluid" alt="Feature">
+                        <p>Medical</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-blogs">
+    <div class="container-fluid">
+
+        <div class="section-header text-center">
+            <h2>Tin tức</h2>
+            <p class="sub-title"> Hệ thống y tế  với tầm nhìn trở thành một hệ thống y tế hàn lâm vươn tầm quốc tế thông qua những nghiên cứu đột phá, nhằm mang lại chất lượng điều trị xuất sắc và dịch vụ chăm sóc hoàn hảo.</p>
+        </div>
+
+        <div class="row blog-grid-row">
+
+            @foreach (var art in latestPosts)
+            {
+                <div class="col-md-6 col-lg-3 col-sm-12">
+
+                    <div class="blog grid-blog">
+                        <div class="blog-image">
+                            <a href="/article/detail?id=@art.Id"><img class="img-fluid" src="@art.Image" alt="@art.Title"></a>
+                        </div>
+                        <div class="blog-content">
+                            <ul class="entry-meta meta-item">
+                                <li>
+                                    <div class="post-author">
+                                        <a href="#">
+                                            <img src="~/Content/theme/img/doctors/doctor-thumb-01.jpg" alt="Post Author"> <span>Bác sĩ Ruby Perrin</span>
+                                        </a>
+                                    </div>
+                                </li>
+                                <li><i class="far fa-clock"></i> @art.CreatedDate.ToString("D")</li>
+                            </ul>
+                            <h3 class="blog-title"><a hhref="/article/detail?id=@art.Id">@art.Title</a></h3>
+                            <p class="mb-0">@art.Description</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="view-all text-center">
+            <a href="/article" class="btn btn-primary">Xem tất cả bài viết</a>
+        </div>
+    </div>
+</section> -->
+
+@section Scripts
+{
+    <script src="~/Content/theme/js/slick.js"></script>
+    <script src="~/Content/theme/js/script.js"></script>
+    
+
+
+}
+    
