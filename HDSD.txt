@@ -1,0 +1,11 @@
+account 
+admin: ad/1
+client: Han/1
+
+I. Cài đặt và chạy hệ thống
+1. Mở HospitalManagement.sln
+2. Trong file Web.config  
+   Sửa nội dung : connectionString="Data Source=Tên database source của bạn
+3. connect sql server và Chạy tệp HospitalManagement.sql
+4. Nhấn [IIS express] trong Visual Studio 2022 để chạy dự án 
+
