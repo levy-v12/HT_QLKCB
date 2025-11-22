@@ -7,5 +7,12 @@ I. Cài đặt và chạy hệ thống
 2. Trong file Web.config  
    Sửa nội dung : connectionString="Data Source=Tên database source của bạn
 3. connect sql server và Chạy tệp HospitalManagement.sql
-4. Nhấn [IIS express] trong Visual Studio 2022 để chạy dự án 
+4. Nhấn [IIS express] trong Visual Studio 2022 để chạy dự án trang client
+   thêm vào cuối đường dẫn: /admin/login để chạy trang quản trị 
+
+II. Chạy test 
+1. Mở Visual Studio 2022
+2. Nhập Project AutomationTest
+3. Chọn thẻ Test => Run all test
+4. Chọn thẻ Test => Test Explorer để chi tiết kết quả test
 
